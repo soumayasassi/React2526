@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "name": "Festival international de Carthagee",
+      "description": "Le lorem ipsum est, en imprimerie, une suite de mots sans signification utilisée à titre provisoire pour calibrer une mise en page",
+      "price": 30,
+      "nbTickets": 10,
+      "img": "event1.jpg",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Festival de la médina de Tunissss",
+      "description": "Le lorem ipsum est, en imprimerie, une suite de mots sans signification utilisée à titre provisoire pour calibrer une mise en page",
+      "img": "event2.jpg",
+      "price": 15,
+      "nbTickets": 2,
+      "nbParticipants": 36,
+      "like": true
+    },
+    {
+      "id": "4dd5",
+      "name": "new event",
+      "description": "new event description",
+      "price": 12,
+      "nbTickets": 12,
+      "img": "placeholder.jpg",
+      "nbParticipants": 0,
+    }
+  ]
+}

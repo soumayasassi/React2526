@@ -1,57 +1,71 @@
-import { useEffect, useState } from "react";
-import { Alert, Button, Card } from "react-bootstrap";
+import { useState } from "react";
+import { Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 function Event(props) {
   const [event, setEvent] = useState(props.event);
-  const [showAlert, setShowAlert] = useState(false);
+  const showAlert = props.showalert;
   const [msg, setMsg] = useState("like");
-  useEffect(() => {console.log("Component mounted")},[])
-  useEffect(() => {console.log("Component updated")},[])
-  useEffect(() => {console.log("component updated")},[showAlert])
-  const show = () => {
-    setShowAlert(true);
-    setTimeout(() => {
-      setShowAlert(false);
-    }, 2000);
-  }
+  const change = () => {
+    msg === "like" ? setMsg("dislike") : setMsg("like");
+  };
   const update = () => {
     setEvent({
       ...event,
       nbTickets: event.nbTickets - 1,
-      nbParticipants: event.nbParticipants + 1
-    })
-    show();
-  }
+      nbParticipants: event.nbParticipants + 1,
+    });
+    showAlert();
+  };
 
-  const change = () => {
-    msg === "like" ? setMsg("dislike") : setMsg("like");
-    /*if (msg === "like") {
-      setMsg("dislike");
-    }
-    else {
-      setMsg("like");
-    }*/
-  }
-  return (<>
-    {showAlert && <Alert variant="success">You booked an event!</Alert>}
-    <Card style={{ width: '18rem' }}>
+  return (
+    <>
+      <div className="max-w-sm p-6 text-left bg-white border border-gray-200 rounded-lg shadow">
+        <img
+          src={`/images/${event.nbTickets == 0 ? "sold_out.png" : event.img}`}
+          style={{ width: "250px", height: "250px" }}
+          alt="Event"
+        />
+        <div className="px-6 py-4">
+          <p className="text-gray-700 text-base">
+            <Link to={`/events/details/${event.id}`}>{event.name}</Link>{" "}
+          </p>
+          <p className="text-gray-700 text-base">Price: {event.price}</p>
+          <div className="pt-4 pb-2">
+            <p>Number of tickets: {event.nbTickets}</p>
+            <p>Number of Participants: {event.nbParticipants}</p>
 
-      <Card.Img variant="top" src={`/images/${event.nbTickets == 0 ? "sold_out.png" : event.img}`} />
-      <Card.Body>
-        <Card.Title><Link to={`/event/${event.id}`}>{event.name}</Link></Card.Title>
-        <Card.Text>
-          Nb Tickets : {event.nbTickets} tickets left
-        </Card.Text>
-        <Card.Text>
-          Nb Participants :  {event.nbParticipants} participants
-        </Card.Text>
-        <Button onClick={update} disabled={event.nbTickets === 0}>Book</Button>
-        <Button variant="secondary" onClick={change}>{msg}</Button>
-      </Card.Body>
-    </Card>
+            <button
+              className="btn btn-primary mt-4"
+              onClick={update}
+              disabled={event.nbTickets ? false : true}
+            >
+              {" "}
+              Book an event
+            </button>
+            <button className="btn btn-primary mt-4" onClick={change}>
+              {msg}
+            </button>
 
-  </>);
+            <button className="btn btn-success mt-4">
+              <Link
+                to={`/update/${event.id}`}
+                style={{ textDecoration: "none", color: "white" }}
+              >
+                Update
+              </Link>
+            </button>
+            <button
+              className="btn btn-danger mt-4"
+              onClick={() => props.onDelete(event.id)}
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
 
 export default Event;
