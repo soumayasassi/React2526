@@ -14,6 +14,7 @@ function App() {
   return (
     <>
       <Count/>
+      <br></br>
       Home Page
       <HomeF/>
     </>

@@ -26,6 +26,17 @@
       "nbTickets": 12,
       "img": "placeholder.jpg",
       "nbParticipants": 0,
+      "like": false
+    },
+    {
+      "id": "cf11",
+      "name": "fff",
+      "description": "ddsdss",
+      "price": 1,
+      "nbTickets": 1,
+      "nbParticipants": 0,
+      "img": "event1.jpg",
+      "like": false
     }
   ]
 }

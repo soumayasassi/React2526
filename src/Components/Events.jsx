@@ -1,31 +1,22 @@
 import { useState, useEffect } from "react";
-import events from "../data/events.json";
 import Event from "./Event";
 import { Alert } from "react-bootstrap";
-import { deleteEvent, getallEvents } from "../service/api";
+import useEventStore from "../store/useEventStore";
 import { useNavigate } from "react-router-dom";
+import FavoriteEvents from "./FavoriteEvents";
 function Events() {
   const [showalert, setShowAlert] = useState(false);
-  const [events, setEvents] = useState([]);
-  const navigate = useNavigate();
-  const handleDelete = async (eventId) => {
-   const res =  await deleteEvent(eventId);
+  const { events, fetchEvents, deleteEvent } = useEventStore();
 
-    setEvents(events.filter((eventItem) => eventItem.id !== eventId));
-    if (res.status === 200) {
-      navigate("/events");
-    }
+  const handleDelete = (eventId) => {
+    deleteEvent(eventId);
   };
 
   useEffect(() => {
-    fetchData();
+    fetchEvents();
   }, []);
 
-  const fetchData = async () => {
-    const response = await getallEvents();
-    console.log(response.data);
-    setEvents(response.data);
-  };
+
   const showAlert = () => {
     setShowAlert(true);
     setTimeout(() => {
@@ -44,6 +35,7 @@ function Events() {
           onDelete={handleDelete}
         ></Event>
       ))}
+      {  <FavoriteEvents /> }
     </>
   );
 }

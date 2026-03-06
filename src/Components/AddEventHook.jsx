@@ -4,10 +4,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Container, Form } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import { addEvent } from "../service/api";
+import useEventStore from "../stores/useEventStore";
 import { schema } from "../schema";
 
 function AddEvent() {
+  const { addEvent } = useEventStore();
+  
   const {
     register,
     handleSubmit,
@@ -27,10 +29,8 @@ function AddEvent() {
       img: data.img[0] ? data.img[0].name : null,
     };
     console.log(data);
-    const res = await addEvent(eventData);
-    if (res.status === 201) {
-      navigate("/events/list");
-    }
+    addEvent(eventData);
+    navigate("/events");
   };
 
   return (
